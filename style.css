@@ -60,7 +60,7 @@ body {
   text-align: center;
   padding: 1.5rem;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 35%, #FFF2CF 0%, var(--bg-pastel) 70%);
+  background: radial-gradient(var(--bg-pastel));
 }
 
 .hero-content {
@@ -124,14 +124,14 @@ body {
   position: absolute;
   border-radius: 50%;
   background:
-    radial-gradient(circle, #3B240A 0%, var(--seed-brown) 34%, transparent 36%),
+    radial-gradient(circle, #6B4515 0%, var(--seed-brown) 34%, transparent 36%),
     repeating-conic-gradient(
       from 0deg,
       var(--sunflower-gold) 0deg 12deg,
       var(--sunflower-warm) 12deg 20deg,
-      #D49A1A 20deg 24deg
+      #F0C75E 20deg 24deg
     );
-  box-shadow: 0 -6px 20px rgba(79, 78, 40, 0.22);
+  box-shadow: 0 -6px 20px rgba(79, 78, 40, 0.10);
 }
 
 .sunflower::before {
