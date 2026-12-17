@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday!</title>
+  <!-- Google Fonts for the Polaroid handwriting & slim italic bee notes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==========================================
+       SCREEN 1: OPENING SCREEN
+       ========================================== -->
+  <section id="opening-screen" class="screen active">
+    <div class="hero-content">
+      <p class="eyebrow">A little corner of the internet just for you</p>
+      <h1 class="hero-title">HAPPY BIRTHDAY<br><span class="highlight-name">Sebooo~~</span></h1>
+      <button id="enter-btn" class="cta-btn">Open Your Gift 🌻</button>
+    </div>
+
+    <!-- Layered Sunflowers Peeking from the Bottom -->
+    <div class="sunflower-field" aria-hidden="true">
+      <div class="sunflower sf-back-1"></div>
+      <div class="sunflower sf-back-2"></div>
+      <div class="sunflower sf-back-3"></div>
+      <div class="sunflower sf-mid-1"></div>
+      <div class="sunflower sf-mid-2"></div>
+      <div class="sunflower sf-front-1"></div>
+      <div class="sunflower sf-front-2"></div>
+      <div class="sunflower sf-front-3"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SCREEN 2: SCRAPBOOK SCROLL EXPERIENCE
+       ========================================== -->
+    <main id="scrapbook-screen" class="screen hidden">
+
+    <!-- 1. FIRST THING ON SCREEN 2: DAYS COUNTER -->
+    <div class="scroll-intro">
+      <p class="days-counter">let's scroll through the past 295 days</p>
+    </div>
+
+          <!-- 2. TAPPABLE UNFOLDING BIRTHDAY LETTER CARD -->
+    <section class="scroll-section card-section fade-item in-view">
+      <p class="tap-hint" id="card-hint">Tap the note to unfold 🌻</p>
+
+      <div class="letter-card" id="birthday-card" tabindex="0" role="button" aria-expanded="false" aria-label="Open birthday letter">
+        <!-- Closed Cover State -->
+        <div class="letter-cover">
+          <div class="wax-seal" aria-hidden="true">🌻</div>
+          <span class="cover-kicker">A little birthday letter</span>
+          <h2>For Sebo</h2>
+          <p class="cover-sub">Tap to open</p>
+        </div>
+
+        <!-- Unfolded Letter State (Compact height + smooth internal scroll for long notes) -->
+        <div class="letter-sheet">
+          <div class="letter-header">
+            <h3>Happy Birthday, Seboooooo!</h3>
+            <button type="button" class="close-letter-btn" id="close-letter-btn" aria-label="Close letter">Fold ↑</button>
+          </div>
+
+          <div class="letter-scroll-body">
+            <h3>Happy Birthday, Seboooooo!</h3>
+            <p>
+              I'm not the best with words and all but I'll just write what I can. 
+            </p>
+            <p>
+              Happy Birthday Sebo. These past 10-ish months have been nothing but special. Truly I wouldn't alter any experience we've had together.
+              I'm so glad I got to witness you continually grow as the year progressed. We've seen each other at our lowest lows, our highest highs, 
+              our weirdest weirds and at our most exhasted points.
+            </p>
+            <p>
+            I have been blessed with seeing how much you've grown in the Lord, how you pray and how you never miss an opportunity to teach and to correct me. 
+            I've seen you display an unconditional love to your Sunday School babies and how much you care for people.
+            </p>
+            <p>
+            I could say so much about family, friends, doomscrolling and people incompetence but this letter would be too long and that is not the point. 
+            </p>
+            <p>
+            I pray that the Lord continues to bless you, to fill you with knowledge and wisdom and to continue leading your steps as you navigate this upcoming year. 
+            Continue to give yourself and others grace and continue to love the way you have been loving. I'm glad I get to witness you grow and achieve more. 
+            </p>
+            <p>
+            Happy birthday Sebo❤️ 
+            </p>
+            <span class="signature">— With love, Dimpho</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- BEE SPIRAL NOTE 1 -->
+    <div class="bee-note-wrapper align-right fade-item">
+      <svg class="bee-path" viewBox="0 0 220 120" fill="none">
+        <path d="M10,20 C60,10 90,70 50,80 C20,88 25,35 75,35 C130,35 150,95 200,90"
+              stroke="#4F4E28" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
+        <g transform="translate(195, 82) rotate(15)">
+          <ellipse cx="0" cy="0" rx="9" ry="6" fill="#E8B12D" stroke="#4F4E28" stroke-width="1.5"/>
+          <path d="M-3,-5 L-3,5 M2,-5 L2,5" stroke="#4F4E28" stroke-width="1.5"/>
+          <ellipse cx="-2" cy="-7" rx="4" ry="3" fill="#FFFDF7" stroke="#4F4E28" stroke-width="1"/>
+        </g>
+      </svg>
+      <p class="bee-text">
+        Every little memory with you<br>
+        deserves its own frame.<br>
+        Keep scrolling to see why...
+      </p>
+    </div>
+
+      
+      <section class="scrapbook-zone">
+        <div class="section-tag fade-item">From the scary older sister to the cutest patootie in one night 😅</div>
+        <div class="scatter-field">
+        <figure class="polaroid sz-md fade-item">
+          <div class="media-box"><img src="assets/chrissebo1.jpg" alt="tiny ladyy" onerror="this.src='https://placehold.co/300x320/E9BF59/4F4E28?text=Chris+%26+Sebo+1'"></div>
+          <figcaption>Literally the first picture we took</figcaption>
+        </figure>
+        <figure class="polaroid sz-sm fade-item">
+          <div class="media-box"><img src="assets/chrissebo2.jpg" alt="having fun with it" onerror="this.src='https://placehold.co/300x320/E8B12D/4F4E28?text=Chris+%26+Sebo+2'"></div>
+          <figcaption>One of my favorites from the night</figcaption>
+        </figure>
+        <figure class="polaroid sz-md fade-item">
+          <div class="media-box">
+            <video autoplay loop muted playsinline disablePictureInPicture poster="https://placehold.co/300x320/925F17/FBDD9D?text=Video+Loop">
+              <source src="assets/vid1.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>The very first video we took together</figcaption>
+          <figcaption>(I'm still mad you didn't show yourself in it)</figcaption>
+        </figure>
+          <figure class="polaroid sz-md fade-item">
+          <div class="media-box">
+            <video autoplay loop muted playsinline disablePictureInPicture poster="https://placehold.co/300x320/925F17/FBDD9D?text=Video+Loop">
+              <source src="assets/sebooo.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>You still owe me a proper one 🤣</figcaption>
+        </figure>
+        <figure class="polaroid sz-sm fade-item">
+          <div class="media-box"><img src="assets/chrissebo3.jpg" alt="Chris and Sebo together" onerror="this.src='https://placehold.co/300x320/E9BF59/4F4E28?text=Chris+%26+Sebo+3'"></div>
+          <figcaption>Mpilo for the vibes because why not</figcaption>
+        </figure>
+        <figure class="polaroid sz-sm fade-item">
+          <div class="media-box"><img src="assets/chrissebo4.jpg" alt="Sebo moment" onerror="this.src='https://placehold.co/300x320/E8B12D/4F4E28?text=Sebo+%26+Pic+4'"></div>
+          <figcaption>okay last one</figcaption>
+        </figure>
+      </div>
+      </section>
+
+    <!-- CLUSTER 1: BEST AUNT + 1-YEAR-OLD (5 items) -->
+    <section class="scrapbook-zone">
+      <div class="section-tag fade-item">Best Aunt to the Cutest 1-Year-Old 🥰</div>
+      <div class="scatter-field">
+        <figure class="polaroid sz-md fade-item">
+          <div class="media-box"><img src="assets/aza1.jpg" alt="Aunty wa Aza" onerror="this.src='https://placehold.co/300x320/E9BF59/4F4E28?text=Aunt+%26+Baby+1'"></div>
+          <figcaption>First born ya Sebooo</figcaption>
+        </figure>
+        <figure class="polaroid sz-sm fade-item">
+          <div class="media-box"><img src="assets/aza2.jpg" alt="Aza wa Aunty" onerror="this.src='https://placehold.co/300x320/E8B12D/4F4E28?text=Aunt+%26+Baby+2'"></div>
+          <figcaption>Shashalaza x2</figcaption>
+        </figure>
+        <figure class="polaroid sz-md fade-item">
+          <div class="media-box">
+            <video autoplay loop muted playsinline disablePictureInPicture poster="https://placehold.co/300x320/925F17/FBDD9D?text=Video+Loop">
+              <source src="assets/azaVid1.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>"Se salang o le ..."</figcaption>
+        </figure>
+        <figure class="polaroid sz-sm fade-item">
+          <div class="media-box"><img src="assets/aza3.jpg" alt="Aza and Sebo together" onerror="this.src='https://placehold.co/300x320/E9BF59/4F4E28?text=Aunt+%26+Baby+3'"></div>
+          <figcaption>Best duo</figcaption>
+        </figure>
+        <figure class="polaroid sz-sm fade-item">
+          <div class="media-box"><img src="assets/aza4.jpg" alt="Aza moment" onerror="this.src='https://placehold.co/300x320/E8B12D/4F4E28?text=Aunt+%26+Baby+4'"></div>
+          <figcaption>So precious</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- BEE SPIRAL NOTE 2 (Left Aligned) -->
+    <div class="bee-note-wrapper align-left fade-item">
+      <svg class="bee-path flip-x" viewBox="0 0 220 120" fill="none">
+        <path d="M10,20 C60,10 90,70 50,80 C20,88 25,35 75,35 C130,35 150,95 200,90"
+              stroke="#4F4E28" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
+        <g transform="translate(195, 82) rotate(15)">
+          <ellipse cx="0" cy="0" rx="9" ry="6" fill="#E8B12D" stroke="#4F4E28" stroke-width="1.5"/>
+          <path d="M-3,-5 L-3,5 M2,-5 L2,5" stroke="#4F4E28" stroke-width="1.5"/>
+          <ellipse cx="-2" cy="-7" rx="4" ry="3" fill="#FFFDF7" stroke="#4F4E28" stroke-width="1"/>
+        </g>
+      </svg>
+      <p class="bee-text">
+        Can never separate her from her babies<br>
+        (even when they don't know personal space)
+      </p>
+    </div>
+
+    <!-- CLUSTER 2: CATS & DOG (6 items) -->
+    <section class="scrapbook-zone">
+      <div class="section-tag fade-item">Her Babies (some of them)</div>
+      <div class="scatter-field">
+        <figure class="polaroid sz-md fade-item">
+          <div class="media-box"><img src="assets/cat1.jpg" alt="Cat 1" onerror="this.src='https://placehold.co/300x320/E8B12D/4F4E28?text=Cat+1'"></div>
+          <figcaption>They were definetely planning something</figcaption>
+        </figure>
+        <figure class="polaroid sz-sm fade-item">
+          <div class="media-box"><img src="assets/cat2.jpg" alt="Dog" onerror="this.src='https://placehold.co/300x320/925F17/FBDD9D?text=Dog'"></div>
+          <figcaption>No boundaries</figcaption>
+        </figure>
+        <figure class="polaroid sz-sm fade-item">
+          <div class="media-box"><img src="assets/cat3.jpg" alt="Dog" onerror="this.src='https://placehold.co/300x320/925F17/FBDD9D?text=Dog'"></div>
+          <figcaption>Side eye e massive</figcaption>
+        </figure>
+        <figure class="polaroid sz-md fade-item">
+          <div class="media-box"><img src="assets/cat4.jpg" alt="Cat 2" onerror="this.src='https://placehold.co/300x320/E9BF59/4F4E28?text=Cat+2'"></div>
+          <figcaption>Why in the box?</figcaption>
+        </figure>
+        <figure class="polaroid sz-sm fade-item">
+          <div class="media-box"><img src="assets/cat5.jpg" alt="With her babies" onerror="this.src='https://placehold.co/300x320/E8B12D/4F4E28?text=Babies+Together'"></div>
+          <figcaption>Shenanigans</figcaption>
+        </figure>
+        <figure class="polaroid sz-sm fade-item">
+          <div class="media-box"><img src="assets/dog.jpg" alt="Cozy pet" onerror="this.src='https://placehold.co/300x320/925F17/FBDD9D?text=Sleepy+Pet'"></div>
+          <figcaption>Awwww Northhh</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CLUSTER 3: FOOTBALL + STAR PLAYERS (8 items: teams + Khoza, Barcola, Mbappé, Olise) -->
+    <section class="scrapbook-zone">
+      <div class="section-tag fade-item">Your Men in Uniform ⚽</div>
+      <div class="scatter-field">
+        <figure class="polaroid sz-sm fade-item">
+          <div class="media-box"><img src="assets/sundowns.jpg" alt="Mamelodi Sundowns" onerror="this.src='https://placehold.co/300x320/E8B12D/4F4E28?text=Sundowns'"></div>
+          <figcaption>Sundowns<br><span class="mini-tag">Masandawana</span></figcaption>
+        </figure>
+        <figure class="polaroid sz-md fade-item">
+          <div class="media-box"><img src="assets/Khoza.jpg" alt="Khoza" onerror="this.src='https://placehold.co/300x320/E9BF59/4F4E28?text=Khoza'"></div>
+          <figcaption>Khoza<br><span class="mini-tag">Mamelodi Sundowns</span></figcaption>
+        </figure>
+        <figure class="polaroid sz-sm fade-item">
+          <div class="media-box"><img src="assets/manutd.jpg" alt="Manchester United" onerror="this.src='https://placehold.co/300x320/925F17/FBDD9D?text=Man+United'"></div>
+          <figcaption>Man United<br><span class="mini-tag">Red <del>Devils</del> Angels</span></figcaption>
+        </figure>
+        <figure class="polaroid sz-md fade-item">
+          <div class="media-box"><img src="assets/barcola.jpg" alt="Barcola" onerror="this.src='https://placehold.co/300x320/E8B12D/4F4E28?text=Barcola'"></div>
+          <figcaption>Barcola<br><span class="mini-tag">"Baby, where the hell is my husband?"</span></figcaption>
+        </figure>
+        <figure class="polaroid sz-sm fade-item">
+          <div class="media-box"><img src="assets/heki.jpg" alt="Liverpool" onerror="this.src='https://placehold.co/300x320/4F4E28/FBDD9D?text=Liverpool'"></div>
+          <figcaption>Ekiteki<br><span class="mini-tag">Mr Injury on Duty</span></figcaption>
+        </figure>
+        <figure class="polaroid sz-sm fade-item">
+          <div class="media-box"><img src="assets/madrid.jpg" alt="Real Madrid" onerror="this.src='https://placehold.co/300x320/E9BF59/4F4E28?text=Real+Madrid'"></div>
+          <figcaption>Real Madrid<br><span class="mini-tag">Hala Madrid</span></figcaption>
+        </figure>
+        <figure class="polaroid sz-sm fade-item">
+          <div class="media-box"><img src="assets/mbappe.jpg" alt="Mbappé" onerror="this.src='https://placehold.co/300x320/925F17/FBDD9D?text=Mbappe'"></div>
+          <figcaption>Mbappé<br><span class="mini-tag">Shashalaza FC</span></figcaption>
+        </figure>
+        <figure class="polaroid sz-sm fade-item">
+          <div class="media-box"><img src="assets/olise.jpg" alt="Olise" onerror="this.src='https://placehold.co/300x320/4F4E28/FBDD9D?text=Olise'"></div>
+          <figcaption>Olise<br><span class="mini-tag">The "Hot" one...your words not mine</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CLUSTER 4: THE BANNED REDBULL STASH (2 items) -->
+    <section class="scrapbook-zone">
+      <div class="section-tag fade-item">Yes I gave Redbull its own section 🚫</div>
+      <div class="scatter-field">
+        <figure class="polaroid sz-md fade-item">
+          <div class="media-box redbull-box">
+            <img src="assets/advent.jpg" alt="Red Bull" onerror="this.src='https://placehold.co/300x320/FBDD9D/925F17?text=Red+Bull+1'">
+            <div class="banned-stamp">BANNED 🚫</div>
+          </div>
+          <figcaption>No I'm not letting you have it even if it is your birthday</figcaption>
+        </figure>
+        <figure class="polaroid sz-sm fade-item">
+          <div class="media-box redbull-box">
+            <img src="assets/redbull.png" alt="Red Bull stash" onerror="this.src='https://placehold.co/300x320/FBDD9D/925F17?text=Red+Bull+2'">
+            <div class="banned-stamp">DENIED</div>
+          </div>
+          <figcaption>You can't convince me (You probably can)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- HARDCOVER PAGE-TURNING PHOTO ALBUM -->
+    <section class="scrapbook-zone album-zone fade-item">
+      <div class="section-tag">Our "Small" Memory Album 📖</div>
+      <p class="sub-note">Tap the buttons to flip through the pages</p>
+
+      <div class="album-book">
+        <!-- Hardcover Outer Shell -->
+        <div class="album-cover-frame">
+          <!-- Spread Container (Left page + Center spine + Right page) -->
+          <div class="album-spread" id="album-spread">
+            <div class="album-page page-left" id="page-left"></div>
+            <div class="album-spine" aria-hidden="true"></div>
+            <div class="album-page page-right" id="page-right"></div>
+          </div>
+        </div>
+
+        <!-- Page Navigation Controls -->
+        <div class="album-controls">
+          <button type="button" class="album-btn" id="prev-page-btn" aria-label="Previous page">← Prev</button>
+          <span class="album-counter" id="album-counter">Cover</span>
+          <button type="button" class="album-btn" id="next-page-btn" aria-label="Next page">Next →</button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- FOOTER / END OF SCROLL -->
+    <footer class="end-footer fade-item">
+      <p>Made with 💛🌻. Happy Birthday Sebooo</p>
+      <button id="back-to-top" class="mini-btn">Back to top ↑</button>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

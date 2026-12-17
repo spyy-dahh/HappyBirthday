@@ -1,0 +1,769 @@
+/* ==========================================
+   COLOR PALETTE & VARIABLES
+   ========================================== */
+:root {
+  --bg-pastel: #FBDD9D;      /* Pastel sunflower cream-yellow */
+  --sunflower-gold: #E8B12D; /* Rich petal gold */
+  --sunflower-warm: #E9BF59; /* Soft warm yellow */
+  --leaf-olive: #4F4E28;     /* Deep earthy green */
+  --seed-brown: #925F17;     /* Warm roasted brown */
+  --polaroid-white: #FFFDF8; /* Warm off-white Polaroid frame */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-pastel);
+  color: var(--leaf-olive);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ==========================================
+   SCREEN TRANSITIONS
+   ========================================== */
+.screen {
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.screen.hidden {
+  display: none;
+  opacity: 0;
+}
+
+.screen.active {
+  display: block;
+  opacity: 1;
+}
+
+/* ==========================================
+   SCREEN 1: OPENING SCREEN & LAYERED SUNFLOWERS
+   ========================================== */
+#opening-screen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #FFF2CF 0%, var(--bg-pastel) 70%);
+}
+
+.hero-content {
+  z-index: 10;
+  margin-bottom: 14vh;
+}
+
+.eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--seed-brown);
+  margin-bottom: 0.75rem;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 8vw, 5.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--leaf-olive);
+  text-shadow: 2px 3px 0px rgba(233, 191, 89, 0.6);
+  margin-bottom: 2rem;
+}
+
+.highlight-name {
+  color: var(--seed-brown);
+  display: inline-block;
+}
+
+.cta-btn {
+  background-color: var(--leaf-olive);
+  color: var(--bg-pastel);
+  border: 2px solid var(--seed-brown);
+  padding: 1rem 2.2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(79, 78, 40, 0.25);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.cta-btn:hover {
+  background-color: var(--seed-brown);
+  transform: translateY(-3px) scale(1.03);
+}
+
+/* Layered Sunflowers Peeking From Bottom */
+.sunflower-field {
+  position: absolute;
+  bottom: -95px;
+  left: 0;
+  width: 100%;
+  height: 240px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.sunflower {
+  position: absolute;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #3B240A 0%, var(--seed-brown) 34%, transparent 36%),
+    repeating-conic-gradient(
+      from 0deg,
+      var(--sunflower-gold) 0deg 12deg,
+      var(--sunflower-warm) 12deg 20deg,
+      #D49A1A 20deg 24deg
+    );
+  box-shadow: 0 -6px 20px rgba(79, 78, 40, 0.22);
+}
+
+.sunflower::before {
+  content: '';
+  position: absolute;
+  width: 65%;
+  height: 65%;
+  /*background: var(--leaf-olive);*/
+  border-radius: 0 70% 0 70%;
+  top: -12%;
+  left: -10%;
+  z-index: -1;
+  transform: rotate(-15deg);
+}
+
+/* Back Layer 
+.sf-back-1 { width: 170px; height: 170px; left: 8%; bottom: 120px; z-index: 1; opacity: 0.9; }
+.sf-back-2 { width: 190px; height: 190px; left: 44%; bottom: 155px; z-index: 1; opacity: 0.9; }
+.sf-back-3 { width: 165px; height: 165px; right: 10%; bottom: 140px; z-index: 1; opacity: 0.9; }
+
+/* Middle Layer 
+.sf-mid-1  { width: 220px; height: 220px; left: -15%; bottom: 80px; z-index: 3; }
+.sf-mid-2  { width: 230px; height: 230px; right: 22%; bottom: 100px; z-index: 2; }
+
+
+/* Front Layer */
+.sf-front-1 { width: 260px; height: 260px; left: -30px; bottom: -35px; z-index: 3; }
+.sf-front-2 { width: 290px; height: 290px; left: calc(50% - 145px); bottom: -45px; z-index: 4; }
+.sf-front-3 { width: 260px; height: 260px; right: -30px; bottom: -35px; z-index: 3; }
+
+/* ==========================================
+   SCREEN 2: SCRAPBOOK CONTAINER & CARD
+   ========================================== */
+
+#scrapbook-screen {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 5.5rem;
+}
+
+.scroll-intro {
+  text-align: center;
+  margin-bottom: 1.75rem;
+  opacity : 1;
+}
+
+.days-counter {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.35rem, 3.5vw, 1.85rem);
+  color: var(--seed-brown);
+}
+
+.scroll-section {
+  margin-bottom: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scrapbook-zone {
+  position: relative;
+  width: 100%;
+  margin-bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bee-note-wrapper {
+  width: 100%;
+  max-width: 520px;
+  margin: 0.25rem auto 2rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0 1rem;
+}
+
+
+/* Fade In / Fade Out on Scroll */
+.fade-item {
+  opacity: 0;
+  transition: opacity 0.75s ease-out;
+}
+
+.fade-item.in-view {
+  opacity: 1;
+}
+
+/* ==========================================
+   REDESIGNED UNFOLDING BIRTHDAY LETTER CARD
+   ========================================== */
+.tap-hint {
+  font-family: 'Caveat', cursive;
+  font-size: 1.45rem;
+  color: var(--seed-brown);
+  margin-bottom: 0.5rem;
+}
+
+.letter-card {
+  width: min(92vw, 430px);
+  position: relative;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.letter-card:not(.open):hover {
+  transform: translateY(-3px) rotate(-1deg);
+}
+
+/* Closed Cute Note Front */
+.letter-cover {
+  background: linear-gradient(145deg, var(--sunflower-warm), var(--sunflower-gold));
+  border: 2px solid var(--seed-brown);
+  border-radius: 18px;
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(79, 78, 40, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.letter-card.open .letter-cover {
+  display: none;
+}
+
+.wax-seal {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--polaroid-white);
+  border: 2px solid var(--seed-brown);
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  margin-bottom: 0.25rem;
+  box-shadow: 0 4px 10px rgba(79, 78, 40, 0.15);
+}
+
+.cover-kicker {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--leaf-olive);
+}
+
+.letter-cover h2 {
+  font-family: 'Caveat', cursive;
+  font-size: 2.3rem;
+  line-height: 1.05;
+  color: var(--leaf-olive);
+}
+
+.cover-sub {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--seed-brown);
+  margin-top: 0.15rem;
+}
+
+/* Unfolded Letter Sheet (Compact max-height + scrollable body) */
+.letter-sheet {
+  display: none;
+  background-color: var(--polaroid-white);
+  border: 2px solid var(--sunflower-gold);
+  border-radius: 18px;
+  padding: 1.25rem 1.35rem 1.35rem;
+  box-shadow: 0 14px 30px rgba(79, 78, 40, 0.2);
+  cursor: default;
+}
+
+.letter-card.open .letter-sheet {
+  display: block;
+  animation: unfoldPop 0.35s ease out;
+}
+
+@keyframes unfoldPop {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.letter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1.5px dashed rgba(146, 95, 23, 0.35);
+}
+
+.letter-header h3 {
+  font-family: 'Caveat', cursive;
+  font-size: 1.85rem;
+  line-height: 1.1;
+  color: var(--seed-brown);
+}
+
+.close-letter-btn {
+  background: var(--bg-pastel);
+  color: var(--leaf-olive);
+  border: 1px solid var(--seed-brown);
+  border-radius: 20px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.close-letter-btn:hover {
+  background: var(--sunflower-warm);
+}
+
+/* Scrollable text area so long messages never stretch the page */
+.letter-scroll-body {
+  max-height: 235px;
+  overflow-y: auto;
+  padding-right: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.letter-scroll-body p {
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--leaf-olive);
+}
+
+.letter-scroll-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.letter-scroll-body::-webkit-scrollbar-thumb {
+  background: var(--sunflower-gold);
+  border-radius: 10px;
+}
+
+.signature {
+  font-family: 'Caveat', cursive;
+  font-size: 1.45rem;
+  color: var(--seed-brown);
+  align-self: flex-end;
+  margin-top: 0.25rem;
+}
+
+
+/* ==========================================
+   BEE SPIRAL DOTTED TRAIL NOTES
+   ========================================== */
+
+
+.bee-note-wrapper.align-right {
+  align-items: flex-end;
+  text-align: right;
+  margin-right: 5%;
+}
+
+.bee-note-wrapper.align-left {
+  align-items: flex-start;
+  text-align: left;
+  margin-left: 5%;
+}
+
+.bee-path {
+  width: 190px;
+  height: auto;
+  margin-bottom: 0.25rem;
+}
+
+.bee-path.flip-x {
+  transform: scaleX(-1);
+}
+
+.bee-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  color: var(--leaf-olive);
+  max-width: 270px;
+}
+
+/* ==========================================
+   SCATTERED SCRAPBOOK POLAROIDS
+   ========================================== */
+.section-tag {
+  background-color: var(--leaf-olive);
+  color: var(--bg-pastel);
+  padding: 0.45rem 1.3rem;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 12px rgba(79, 78, 40, 0.15);
+}
+
+.scatter-field {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem 1.75rem;
+}
+
+.polaroid {
+  background: var(--polaroid-white);
+  padding: 8px 8px 15px 8px;
+  border-radius: 3px;
+  box-shadow: 0 8px 20px rgba(79, 78, 40, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.75s ease;
+  flex-shrink: 0;
+}
+
+/* Size variations so ~4-5 fit per screen height on desktop */
+.polaroid.sz-sm { width: clamp(135px, 22vw, 175px); }
+.polaroid.sz-md { width: clamp(155px, 26vw, 205px); }
+.polaroid.sz-lg { width: clamp(180px, 30vw, 240px); }
+
+.polaroid:hover {
+  transform: scale(1.07) rotate(0deg) !important;
+  z-index: 25;
+  box-shadow: 0 14px 28px rgba(79, 78, 40, 0.28);
+}
+
+.media-box {
+  width: 100%;
+  aspect-ratio: 1 / 1.08;
+  overflow: hidden;
+  background-color: #f0e3c4;
+  position: relative;
+}
+
+.media-box img,
+.media-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+video::-webkit-media-controls {
+  display: none !important;
+}
+
+.polaroid figcaption {
+  font-family: 'Caveat', cursive;
+  font-size: 1.15rem;
+  color: var(--leaf-olive);
+  text-align: center;
+  margin-top: 7px;
+  line-height: 1.1;
+}
+
+.mini-tag {
+  display: inline-block;
+  margin-top: 5px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--seed-brown);
+}
+
+/* Fallback static angles if JS scatter isn't used */
+.ang-n8  { transform: rotate(-8deg) translateY(6px); }
+.ang-n5  { transform: rotate(-5deg) translateY(-10px); }
+.ang-n3  { transform: rotate(-3deg) translateY(14px); }
+.ang-p2  { transform: rotate(2.5deg) translateY(-8px); }
+.ang-p5  { transform: rotate(5.5deg) translateY(12px); }
+.ang-p8  { transform: rotate(8deg) translateY(-6px); }
+
+/* Red Bull Banned Gag */
+.redbull-box {
+  position: relative;
+}
+
+.banned-stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  border: 3px solid #B82929;
+  color: #B82929;
+  background: rgba(255, 253, 248, 0.9);
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 0.3rem 0.65rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   HARDCOVER PAGE-TURNING PHOTO ALBUM
+   ========================================== */
+.album-zone {
+  margin-top: 2rem;
+}
+
+.album-book {
+  width: min(96vw, 880px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+/* Hardcover Cloth Binding */
+.album-cover-frame {
+  width: 100%;
+  background: linear-gradient(145deg, #3f3e1f, var(--leaf-olive));
+  padding: 14px;
+  border-radius: 14px;
+  border: 3px solid var(--seed-brown);
+  box-shadow:
+    0 18px 36px rgba(79, 78, 40, 0.32),
+    inset 0 0 0 2px rgba(232, 177, 45, 0.35);
+}
+
+.album-spread {
+  display: grid;
+  grid-template-columns: 1fr 18px 1fr;
+  background: #fdf6e6;
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 410px;
+  box-shadow: inset 0 2px 10px rgba(79, 78, 40, 0.12);
+}
+
+.album-spine {
+  background: linear-gradient(
+    to right,
+    rgba(79, 78, 40, 0.22),
+    rgba(255, 253, 248, 0.6) 45%,
+    rgba(79, 78, 40, 0.28) 55%,
+    rgba(79, 78, 40, 0.1)
+  );
+  box-shadow: inset 0 0 6px rgba(79, 78, 40, 0.18);
+}
+
+/* Individual Paper Pages */
+.album-page {
+  padding: 1.1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  align-content: center;
+  justify-items: center;
+  background:
+    radial-gradient(circle at top left, rgba(251, 221, 157, 0.25), transparent 60%),
+    #FFFDF8;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.album-page.turning {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+/* Hardcover Front Cover View (shown before page 1) */
+.album-page.cover-view {
+  grid-template-columns: 1fr;
+  text-align: center;
+  background: linear-gradient(135deg, var(--sunflower-warm), var(--sunflower-gold));
+  border: 2px dashed rgba(146, 95, 23, 0.45);
+  color: var(--leaf-olive);
+}
+
+.cover-emblem {
+  font-size: 3rem;
+}
+
+.cover-title {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  color: var(--leaf-olive);
+}
+
+.cover-note {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--seed-brown);
+}
+
+/* Captionless Polaroids Inside the Album */
+.album-polaroid {
+  width: 100%;
+  max-width: 170px;
+  background: var(--polaroid-white);
+  padding: 6px 6px 18px 6px; /* Classic thicker bottom Polaroid border */
+  border-radius: 2px;
+  box-shadow: 0 6px 14px rgba(79, 78, 40, 0.18);
+  transition: transform 0.25s ease;
+}
+
+.album-polaroid:hover {
+  transform: scale(1.06) rotate(0deg) !important;
+  z-index: 5;
+}
+
+.album-polaroid .media-box {
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  overflow: hidden;
+  background: #f0e3c4;
+}
+
+.album-polaroid img,
+.album-polaroid video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.album-polaroid.tilt-a { transform: rotate(-3.5deg); }
+.album-polaroid.tilt-b { transform: rotate(2.8deg); }
+.album-polaroid.tilt-c { transform: rotate(-2deg); }
+.album-polaroid.tilt-d { transform: rotate(4deg); }
+
+.album-page-number {
+  grid-column: 1 / -1;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--seed-brown);
+  margin-top: 0.2rem;
+}
+
+/* Controls */
+.album-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.album-btn {
+  background: var(--leaf-olive);
+  color: var(--bg-pastel);
+  border: 2px solid var(--seed-brown);
+  padding: 0.55rem 1.25rem;
+  border-radius: 30px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.album-btn:hover:not(:disabled) {
+  background: var(--seed-brown);
+  transform: translateY(-2px);
+}
+
+.album-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.album-counter {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--seed-brown);
+  min-width: 110px;
+  text-align: center;
+}
+
+/* Mobile: Single page at a time so 4 Polaroids stay crisp */
+@media (max-width: 720px) {
+  .album-spread {
+    grid-template-columns: 1fr;
+    min-height: 360px;
+  }
+  .album-spine,
+  .album-page.page-left.hide-on-mobile {
+    display: none;
+  }
+  .album-cover-frame {
+    padding: 10px;
+  }
+}
+
+
+/* ==========================================
+   FOOTER & MOBILE ADJUSTMENTS
+   ========================================== */
+.end-footer {
+  text-align: center;
+  padding-top: 2rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  color: var(--seed-brown);
+}
+
+.mini-btn {
+  margin-top: 1rem;
+  background: transparent;
+  border: 1.5px solid var(--leaf-olive);
+  color: var(--leaf-olive);
+  padding: 0.5rem 1.2rem;
+  border-radius: 25px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .sunflower-field { bottom: -115px; }
+  .polaroid.sz-sm { width: 42vw; max-width: 155px; }
+  .polaroid.sz-md { width: 45vw; max-width: 170px; }
+  .polaroid.sz-lg { width: 48vw; max-width: 185px; }
+  .scatter-field { gap: 1rem 0.9rem; }
+  .bee-note-wrapper.align-right,
+  .bee-note-wrapper.align-left {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
